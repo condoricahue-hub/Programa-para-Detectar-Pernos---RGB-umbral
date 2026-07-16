@@ -65,3 +65,11 @@ def fetch_all_counts(limit=200):
         .execute()
     )
     return response.data
+
+
+def delete_records(ids):
+    """Elimina de conteo_pernos las filas cuyo id este en `ids`."""
+    if not ids:
+        return None
+    client = get_client()
+    return client.table(TABLE_NAME).delete().in_("id", ids).execute()

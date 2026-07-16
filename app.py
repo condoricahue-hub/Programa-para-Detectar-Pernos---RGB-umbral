@@ -484,13 +484,30 @@ with st.expander("📜 HISTORIAL DE REGISTROS"):
     )
     if st.button("Actualizar historial"):
         try:
-            history = db.fetch_all_counts()
-            if history:
-                st.dataframe(pd.DataFrame(history), use_container_width=True, hide_index=True)
-            else:
-                st.info("Todavía no hay registros guardados.")
+            st.session_state["history"] = db.fetch_all_counts()
         except Exception as e:
             st.error(f"No se pudo leer el historial: {e}")
+
+    history = st.session_state.get("history")
+    if history:
+        st.dataframe(pd.DataFrame(history), use_container_width=True, hide_index=True)
+
+        options = {
+            f"#{h['id']} · {h['imagen']} · {h['tamaño']} · cantidad={h['cantidad']}": h["id"]
+            for h in history
+        }
+        to_delete = st.multiselect("Seleccionar registros a borrar", list(options.keys()))
+        if st.button("🗑 Borrar seleccionados", disabled=not to_delete):
+            ids = [options[label] for label in to_delete]
+            try:
+                db.delete_records(ids)
+                st.session_state["history"] = db.fetch_all_counts()
+                st.success(f"{len(ids)} registro(s) eliminado(s).")
+                st.rerun()
+            except Exception as e:
+                st.error(f"No se pudo borrar: {e}")
+    elif history is not None:
+        st.info("Todavía no hay registros guardados.")
 
 st.markdown(
     '<div class="console-foot"><span>tabla · conteo_pernos</span>'
