@@ -1,7 +1,7 @@
 DETECCION Y CLASIFICACION DE OBJETOS POR TAMANO - VISION ARTIFICIAL
 =====================================================================
 Examen final - Laboratorio de Automatizacion
-Procesamiento Digital de Imagenes Aplicado a la Ingenieria Industrial
+Procesamiento Digital de Imagenes Aplicado a la Ingenieria Industrial UNJFSC
 
 QUE HACE EL PROGRAMA
 ---------------------
